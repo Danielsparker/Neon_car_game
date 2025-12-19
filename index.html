@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" data-theme="neon">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NEON VELOCITY | Arcade Racer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <div id="game-container">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- HUD Overlay -->
+    <div id="hud">
+      <div class="top-bar">
+        <div class="score-container">
+          <span class="label">SCORE</span>
+          <span id="score-value">000000</span>
+          <div class="lives-container" id="lives-box">
+            <span class="heart">❤</span>
+            <span class="heart">❤</span>
+            <span class="heart">❤</span>
+            <span class="heart">❤</span>
+            <span class="heart">❤</span>
+          </div>
+        </div>
+        <div class="multiplier-container" id="multiplier-box">
+          <span id="multiplier-value">x1.0</span>
+          <div class="multiplier-bar">
+            <div id="multiplier-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="center-notifications" id="notifications">
+        <!-- Combo messages appear here -->
+      </div>
+
+      <div class="bottom-bar">
+        <div class="speedometer">
+          <svg viewBox="0 0 100 50">
+            <path d="M 10 45 A 40 40 0 0 1 90 45" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="4" />
+            <path id="speed-arc" d="M 10 45 A 40 40 0 0 1 90 45" fill="none" stroke="url(#speed-gradient)"
+              stroke-width="6" stroke-dasharray="125.6" stroke-dashoffset="125.6" />
+            <defs>
+              <linearGradient id="speed-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#00f2ff;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#7000ff;stop-opacity:1" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="speed-text">
+            <span id="speed-value">0</span>
+            <span class="unit">KM/H</span>
+          </div>
+        </div>
+
+        <div class="nitro-container">
+          <div class="label">NITRO</div>
+          <div class="nitro-bar">
+            <div id="nitro-fill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Start Screen -->
+    <div id="overlay" class="visible">
+      <div class="content">
+        <h1 class="glitch" data-text="NEON VELOCITY">NEON VELOCITY</h1>
+        <p class="subtitle">ADAPT. OVERTAKE. SURVIVE.</p>
+
+        <div class="mode-selector">
+          <button class="mode-btn active" data-mode="neon">NEON</button>
+          <button class="mode-btn" data-mode="normal">NORMAL</button>
+        </div>
+
+        <div class="instructions">
+          <div class="key-row">
+            <span class="key">WASD</span> or <span class="key">ARROWS</span> to Drive
+          </div>
+          <div class="key-row">
+            <span class="key">SHIFT</span> for Nitro
+          </div>
+          <div class="key-row">
+            <span class="key">SPACE</span> to Drift
+          </div>
+        </div>
+        <button id="start-button">IGNITION</button>
+      </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="game-over" class="hidden">
+      <div class="content">
+        <h2>CRASHED</h2>
+        <div class="final-stats">
+          <div class="stat">DISTANCE: <span id="final-distance">0m</span></div>
+          <div class="stat">MAX SPEED: <span id="final-speed">0km/h</span></div>
+          <div class="stat">SCORE: <span id="final-score">0</span></div>
+        </div>
+        <button id="restart-button">RETRY</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
